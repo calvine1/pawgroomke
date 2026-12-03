@@ -49,59 +49,198 @@ const petType = document.getElementById("petType");
 const weightGroup = document.getElementById("weightGroup");
 const petWeight = document.getElementById("petWeight");
 
-if (petType && weightGroup && petWeight) {
+const weightLabel = weightGroup
+    ? weightGroup.querySelector("label")
+    : null;
 
-    function updatePetFields() {
 
-        const selectedPet = petType.value;
+// Weight categories for dogs and cats
 
-        if (selectedPet === "Cat") {
+const petWeightOptions = {
 
-            weightGroup.style.display = "none";
-
-            petWeight.required = false;
-            petWeight.value = "";
-
-        } else {
-
-            weightGroup.style.display = "block";
-
-            petWeight.required = selectedPet === "Dog";
-
+    Dog: [
+        {
+            value: "Small (up to 10 kg)",
+            label: "Small (up to 10 kg)"
+        },
+        {
+            value: "Medium (11–20 kg)",
+            label: "Medium (11–20 kg)"
+        },
+        {
+            value: "Large (21–40 kg)",
+            label: "Large (21–40 kg)"
         }
+    ],
+
+    Cat: [
+        {
+            value: "Small (up to 3 kg)",
+            label: "Small (up to 3 kg)"
+        },
+        {
+            value: "Medium (3.1–5.5 kg)",
+            label: "Medium (3.1–5.5 kg)"
+        },
+        {
+            value: "Large (5.6–10 kg)",
+            label: "Large (5.6–10 kg)"
+        }
+    ]
+
+};
+
+
+function updatePetFields(resetWeight = true) {
+
+    if (!petType || !petWeight) return;
+
+    const selectedPet = petType.value;
+
+    // Keep the weight field visible for both dogs and cats
+
+    if (weightGroup) {
+        weightGroup.style.display = selectedPet ? "block" : "none";
+    }
+
+    if (weightLabel) {
+        weightLabel.textContent = selectedPet
+            ? `${selectedPet} Weight Category`
+            : "Pet Weight Category";
+    }
+
+    // Clear and rebuild the weight options
+
+    if (resetWeight) {
+        petWeight.innerHTML = '<option value="">Select weight</option>';
+    }
+
+    if (!selectedPet || !petWeightOptions[selectedPet]) {
+
+        petWeight.required = false;
+
+        return;
 
     }
 
-    petType.addEventListener("change", updatePetFields);
+    petWeight.required = true;
 
-    updatePetFields();
+    const options = petWeightOptions[selectedPet];
+
+    options.forEach(option => {
+
+        const optionElement = document.createElement("option");
+
+        optionElement.value = option.value;
+        optionElement.textContent = option.label;
+
+        petWeight.appendChild(optionElement);
+
+    });
 
 }
 
 
-/* 4. PACKAGE BUTTONS */
+if (petType && petWeight) {
+
+    petType.addEventListener("change", () => {
+
+        updatePetFields(true);
+
+    });
+
+    updatePetFields(true);
+
+}
+
+
+/* 4. PACKAGE PRICING */
+
+const packagePrices = {
+
+    Dog: {
+        "Small (up to 10 kg)": 3700,
+        "Medium (11–20 kg)": 4200,
+        "Large (21–40 kg)": 5000
+    },
+
+    Cat: {
+        "Small (up to 3 kg)": 3650,
+        "Medium (3.1–5.5 kg)": 4500,
+        "Large (5.6–10 kg)": 5000
+    }
+
+};
+
+
+function getPackagePrice(selectedPet, selectedWeight) {
+
+    if (
+        packagePrices[selectedPet] &&
+        packagePrices[selectedPet][selectedWeight]
+    ) {
+
+        return packagePrices[selectedPet][selectedWeight];
+
+    }
+
+    return null;
+
+}
+
+
+/* 5. PACKAGE BUTTONS */
 
 const packageButtons = document.querySelectorAll(".package-button");
 const serviceSelect = document.getElementById("service");
-const weightSelect = document.getElementById("petWeight");
 
-packageButtons.forEach((button, index) => {
+packageButtons.forEach(button => {
 
     button.addEventListener("click", () => {
 
-        if (serviceSelect) {
-            serviceSelect.value = "Full Grooming Package";
+        const packageGroup = button.closest(".package-group");
+
+        if (!packageGroup || !petType || !petWeight) return;
+
+        // Identify whether the selected package belongs to dogs or cats
+
+        const selectedPet = packageGroup.classList.contains("cat-package-group")
+            ? "Cat"
+            : "Dog";
+
+        // Find the package position within its own group
+
+        const packageCards = Array.from(
+            packageGroup.querySelectorAll(".package-card")
+        );
+
+        const packageCard = button.closest(".package-card");
+
+        const packageIndex = packageCards.indexOf(packageCard);
+
+        const selectedWeights = petWeightOptions[selectedPet];
+
+        if (!selectedWeights || !selectedWeights[packageIndex]) return;
+
+        // Select the correct pet
+
+        if (petType) {
+
+            petType.value = selectedPet;
+
+            updatePetFields(true);
+
         }
 
-        if (weightSelect) {
+        // Select the appropriate weight category
 
-            const packageWeights = [
-                "Small (up to 10 kg)",
-                "Medium (11–20 kg)",
-                "Large (21–40 kg)"
-            ];
+        petWeight.value = selectedWeights[packageIndex].value;
 
-            weightSelect.value = packageWeights[index];
+        // Select the full grooming package
+
+        if (serviceSelect) {
+
+            serviceSelect.value = "Full Grooming Package";
 
         }
 
@@ -110,7 +249,7 @@ packageButtons.forEach((button, index) => {
 });
 
 
-/* 5. APPOINTMENT DATE VALIDATION */
+/* 6. APPOINTMENT DATE VALIDATION */
 
 const preferredDate = document.getElementById("preferredDate");
 
@@ -127,7 +266,7 @@ if (preferredDate) {
 }
 
 
-/* 6. WHATSAPP BOOKING FORM */
+/* 7. WHATSAPP BOOKING FORM */
 
 const bookingForm = document.getElementById("bookingForm");
 
@@ -172,6 +311,7 @@ if (bookingForm) {
             !selectedPet ||
             !petName ||
             !breed ||
+            !weight ||
             !service ||
             !location ||
             !date
@@ -184,13 +324,29 @@ if (bookingForm) {
         }
 
 
-        // Dog-specific validation
+        // Validate the selected pet's weight category
 
-        if (selectedPet === "Dog" && !weight) {
+        if (
+            !petWeightOptions[selectedPet] ||
+            !petWeightOptions[selectedPet].some(
+                option => option.value === weight
+            )
+        ) {
 
-            alert("Please select your dog's weight category.");
+            alert("Please select the correct weight category for your pet.");
 
             return;
+
+        }
+
+
+        // Determine package price
+
+        let selectedPrice = null;
+
+        if (service === "Full Grooming Package") {
+
+            selectedPrice = getPackagePrice(selectedPet, weight);
 
         }
 
@@ -219,20 +375,41 @@ Location: ${location}
 *PET DETAILS*
 Pet Type: ${selectedPet}
 Pet Name: ${petName}
-Breed: ${breed}`;
-
-        if (selectedPet === "Dog") {
-
-            message += `
-Weight Category: ${weight}`;
-
-        }
-
-        message += `
+Breed: ${breed}
+Weight Category: ${weight}
 
 *BOOKING DETAILS*
 Preferred Service: ${service}
 Preferred Date: ${formattedDate}`;
+
+
+        // Add package price for full grooming bookings
+
+        if (service === "Full Grooming Package" && selectedPrice !== null) {
+
+            message += `
+
+Package Price: KSh ${selectedPrice.toLocaleString("en-KE")}
+Package Includes: All listed grooming services`;
+
+        }
+
+
+        // Add individual service pricing information
+
+        if (service === "Individual Grooming Service") {
+
+            message += `
+
+Individual Service Rate: KSh 1,500 per service
+Haircut Rate: KSh 2,500
+
+Please confirm the price for my requested individual service.`;
+
+        }
+
+
+        // Add additional notes if provided
 
         if (notes) {
 
@@ -242,6 +419,7 @@ Additional Information:
 ${notes}`;
 
         }
+
 
         message += `
 
@@ -267,7 +445,7 @@ Thank you!`;
 }
 
 
-/* 7. COPYRIGHT YEAR */
+/* 8. COPYRIGHT YEAR */
 
 const currentYear = document.getElementById("currentYear");
 
@@ -278,7 +456,7 @@ if (currentYear) {
 }
 
 
-/* 8. SMOOTH SCROLL FOR INTERNAL LINKS */
+/* 9. SMOOTH SCROLL FOR INTERNAL LINKS */
 
 document.querySelectorAll('a[href^="#"]').forEach(link => {
 

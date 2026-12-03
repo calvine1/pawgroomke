@@ -91,7 +91,6 @@
                 </div>
 
                 <div class="hero-image">
-                    <!-- Replace with an actual PawGroomKe grooming photo -->
                     <img
                         src="assets/images/hero-pet.jpg"
                         alt="A beautifully groomed and happy pet"
@@ -286,47 +285,107 @@
                 <div class="section-heading">
                     <span class="eyebrow">OUR GROOMING PACKAGES</span>
                     <h2>Simple Packages. <span>Exceptional Care.</span></h2>
-                    <p>Our full dog grooming packages include all 12 listed grooming services.</p>
+                    <p>
+                        Complete grooming packages for dogs and cats,
+                        with all listed grooming services included.
+                    </p>
                 </div>
 
-                <div class="packages-grid">
 
-                    <article class="package-card">
-                        <span class="package-label">SMALL DOGS</span>
-                        <h3>Small Package</h3>
-                        <div class="package-price">
-                            <span>KSh</span> 3,700
-                        </div>
-                        <p>For dogs weighing up to 10 kg</p>
-                        <a href="#booking" class="btn btn-outline package-button">Book Package</a>
-                    </article>
+                <!-- Dog Packages -->
+                <div class="package-group">
 
-                    <article class="package-card featured-package">
-                        <span class="package-label">MEDIUM DOGS</span>
-                        <h3>Medium Package</h3>
-                        <div class="package-price">
-                            <span>KSh</span> 4,200
-                        </div>
-                        <p>For dogs weighing 11–20 kg</p>
-                        <a href="#booking" class="btn btn-primary package-button">Book Package</a>
-                    </article>
+                    <div class="package-group-heading">
+                        <h3>🐶 Dog Grooming Packages</h3>
+                        <p>All 12 listed grooming services included in every package.</p>
+                    </div>
 
-                    <article class="package-card">
-                        <span class="package-label">LARGE DOGS</span>
-                        <h3>Large Package</h3>
-                        <div class="package-price">
-                            <span>KSh</span> 5,000
-                        </div>
-                        <p>For dogs weighing 21–40 kg</p>
-                        <a href="#booking" class="btn btn-outline package-button">Book Package</a>
-                    </article>
+                    <div class="packages-grid">
 
+                        <article class="package-card">
+                            <span class="package-label">SMALL DOGS</span>
+                            <h3>Small Package</h3>
+                            <div class="package-price">
+                                <span>KSh</span> 3,700
+                            </div>
+                            <p>For dogs weighing up to 10 kg</p>
+                            <a href="#booking" class="btn btn-outline package-button">Book Package</a>
+                        </article>
+
+                        <article class="package-card featured-package">
+                            <span class="package-label">MEDIUM DOGS</span>
+                            <h3>Medium Package</h3>
+                            <div class="package-price">
+                                <span>KSh</span> 4,200
+                            </div>
+                            <p>For dogs weighing 11–20 kg</p>
+                            <a href="#booking" class="btn btn-primary package-button">Book Package</a>
+                        </article>
+
+                        <article class="package-card">
+                            <span class="package-label">LARGE DOGS</span>
+                            <h3>Large Package</h3>
+                            <div class="package-price">
+                                <span>KSh</span> 5,000
+                            </div>
+                            <p>For dogs weighing 21–40 kg</p>
+                            <a href="#booking" class="btn btn-outline package-button">Book Package</a>
+                        </article>
+
+                    </div>
                 </div>
 
+
+                <!-- Cat Packages -->
+                <div class="package-group cat-package-group">
+
+                    <div class="package-group-heading">
+                        <h3>🐱 Cat Grooming Packages</h3>
+                        <p>All 12 listed grooming services included in every package.</p>
+                    </div>
+
+                    <div class="packages-grid">
+
+                        <article class="package-card">
+                            <span class="package-label">SMALL CATS</span>
+                            <h3>Small Package</h3>
+                            <div class="package-price">
+                                <span>KSh</span> 3,650
+                            </div>
+                            <p>For cats weighing up to 3 kg</p>
+                            <a href="#booking" class="btn btn-outline package-button">Book Package</a>
+                        </article>
+
+                        <article class="package-card featured-package">
+                            <span class="package-label">MEDIUM CATS</span>
+                            <h3>Medium Package</h3>
+                            <div class="package-price">
+                                <span>KSh</span> 4,500
+                            </div>
+                            <p>For cats weighing 3.1–5.5 kg</p>
+                            <a href="#booking" class="btn btn-primary package-button">Book Package</a>
+                        </article>
+
+                        <article class="package-card">
+                            <span class="package-label">LARGE CATS</span>
+                            <h3>Large Package</h3>
+                            <div class="package-price">
+                                <span>KSh</span> 5,000
+                            </div>
+                            <p>For cats weighing 5.6–10 kg</p>
+                            <a href="#booking" class="btn btn-outline package-button">Book Package</a>
+                        </article>
+
+                    </div>
+                </div>
+
+
+                <!-- Individual Services Pricing -->
                 <div class="pricing-note">
                     <h3>Individual Grooming Services</h3>
-                    <p>Most individual services are KSh 1,500 each. Haircut is KSh 2,500.</p>
-                    <p>Cat grooming prices are confirmed individually.</p>
+                    <p>Individual grooming services are KSh 1,500 each.</p>
+                    <p>Haircut: KSh 2,500.</p>
+                    <p>These individual service rates apply to both dogs and cats.</p>
                 </div>
 
             </div>
@@ -408,12 +467,9 @@
                         </div>
 
                         <div class="form-group" id="weightGroup">
-                            <label for="petWeight">Dog Weight Category</label>
-                            <select id="petWeight" name="petWeight">
-                                <option value="">Select weight</option>
-                                <option value="Small (up to 10 kg)">Small (up to 10 kg)</option>
-                                <option value="Medium (11–20 kg)">Medium (11–20 kg)</option>
-                                <option value="Large (21–40 kg)">Large (21–40 kg)</option>
+                            <label for="petWeight">Pet Weight Category</label>
+                            <select id="petWeight" name="petWeight" required>
+                                <option value="">Select pet type first</option>
                             </select>
                         </div>
                     </div>
@@ -506,7 +562,7 @@
 
         <div class="footer-bottom">
             <p>&copy; <span id="currentYear"></span> PawGroomKe. All rights reserved.</p>
-            <p>Website managed by <strong>Sterling Crest Solutions Ltd</strong></p>
+            <p class="powered-by">Powered by <strong>Sterling Crest Solutions Ltd</strong></p>
         </div>
     </footer>
 
